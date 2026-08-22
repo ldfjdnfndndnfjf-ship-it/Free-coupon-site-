@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE COUPONS - Dynamic Deals & Promo Codes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="/js/firebase-config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/app.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Open Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f7f9fc] text-gray-800 flex flex-col min-h-screen">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <button id="menuBtn" class="flex items-center gap-2 text-sm font-semibold text-gray-700">
+                <i class="fa-solid fa-bars text-lg"></i> Menu
+            </button>
+            
+            <a href="/" class="flex items-center gap-1 font-extrabold text-2xl tracking-tight text-[#1d3266]">
+                <span class="bg-[#00c98b] text-white px-2 py-0.5 rounded text-xl">FREE</span>
+                COUPON<span class="text-[#00c98b]">🦅</span>
+            </a>
+
+            <div id="authButtons" class="flex items-center gap-2">
+                <button onclick="toggleAuthModal(true)" class="text-sm font-bold border border-[#00c98b] text-[#00c98b] px-3 py-1.5 rounded-lg hover:bg-[#00c98b] hover:text-white transition">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="drawer" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="bg-white w-4/5 max-w-sm h-full p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold text-xl text-[#1d3266]">Menu</span>
+                    <button id="closeDrawer" class="text-gray-500 text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <nav class="space-y-4 font-semibold text-gray-700 border-t pt-4">
+                    <a href="/coupons" class="block hover:text-[#00c98b]">Coupons</a>
+                    <a href="/stores" class="block hover:text-[#00c98b]">Stores</a>
+                    <a href="/categories" class="block hover:text-[#00c98b]">Categories</a>
+                    <a href="/about" class="block hover:text-[#00c98b]">About</a>
+                    <a href="/admin.html" class="block text-red-500 font-bold hover:underline">Admin Panel</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full space-y-10">
+
+        <section>
+            <h2 class="text-2xl font-bold text-[#1d3266] mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-store text-[#00c98b]"></i> Popular Stores
+            </h2>
+            <div id="storesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                <p class="text-gray-400 text-sm col-span-full">Loading live stores...</p>
+            </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto space-y-4">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-[#1d3266] flex items-center gap-2">
+                    <i class="fa-solid fa-fire text-red-500"></i> Top 50+ Verified Coupons & Deals
+                </h2>
+                <span class="bg-emerald-100 text-[#00c98b] font-bold text-xs px-3 py-1 rounded-full">Updated Daily</span>
+            </div>
+
+            <!-- 50+ Static Coupons List -->
+            <div id="couponsContainer" class="space-y-3">
+
+                <!-- 1. Nike -->
+                <div onclick="triggerOfferModal('Nike Sitewide Discount', 'Get 50% Off on Nike Shoes & Sportswear', 'NIKE50', 'https://nike.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/nike.com" onerror="this.src='https://via.placeholder.com/50?text=Nike'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Nike">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">50% OFF</span>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-1.5 rounded"><i class="fa-solid fa-star text-amber-500"></i> 4.9</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Nike - 50% Off Sitewide Footwear & Apparel</h4>
+                            <p class="text-xs text-gray-400">Valid on running shoes, hoodies & accessories.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 2. Adidas -->
+                <div onclick="triggerOfferModal('Adidas Extra Discount', 'Flat 40% Off on Originals & Ultraboost', 'ADI40', 'https://adidas.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/adidas.com" onerror="this.src='https://via.placeholder.com/50?text=Adidas'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Adidas">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">40% OFF</span>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-1.5 rounded"><i class="fa-solid fa-star text-amber-500"></i> 4.8</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Adidas - 40% Off Sneakers & Sportswear</h4>
+                            <p class="text-xs text-gray-400">Applicable on selected Ultraboost & Originals catalog.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 3. Amazon -->
+                <div onclick="triggerOfferModal('Amazon Prime Big Deal', 'Up to 70% Off Electronics & Gadgets', '', 'https://amazon.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/amazon.com" onerror="this.src='https://via.placeholder.com/50?text=Amazon'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Amazon">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">70% OFF</span>
+                                <span class="text-[10px] bg-amber-100 text-amber-800 font-semibold px-1.5 rounded"><i class="fa-solid fa-star text-amber-500"></i> 5.0</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Amazon - Save Up To 70% On Laptops & Tech</h4>
+                            <p class="text-xs text-gray-400">Direct promotional deal link. No code required.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 4. Puma -->
+                <div onclick="triggerOfferModal('Puma clearance Sale', 'Extra 30% Off Clearance Collection', 'PUMA30', 'https://puma.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/puma.com" onerror="this.src='https://via.placeholder.com/50?text=Puma'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Puma">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">30% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Puma - Extra 30% Off Outlet & Clearance</h4>
+                            <p class="text-xs text-gray-400">Save extra on motorsports and activewear.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 5. AliExpress -->
+                <div onclick="triggerOfferModal('AliExpress Choice Deal', '$10 Off Orders Over $50', 'ALI10', 'https://aliexpress.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/aliexpress.com" onerror="this.src='https://via.placeholder.com/50?text=AliExpress'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="AliExpress">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$10 OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">AliExpress - $10 Instant Off Choice Items</h4>
+                            <p class="text-xs text-gray-400">Valid on free shipping choice products.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 6. eBay -->
+                <div onclick="triggerOfferModal('eBay Refurbished Discount', '20% Off Certified Refurbished Laptops', 'EBAY20', 'https://ebay.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/ebay.com" onerror="this.src='https://via.placeholder.com/50?text=eBay'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="eBay">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">eBay - 20% Off Tech Refurbished Gear</h4>
+                            <p class="text-xs text-gray-400">Save big on smartphones, iPads, and gaming laptops.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 7. Udemy -->
+                <div onclick="triggerOfferModal('Udemy Skill Sale', 'Courses starting from $9.99', '', 'https://udemy.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/udemy.com" onerror="this.src='https://via.placeholder.com/50?text=Udemy'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Udemy">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">85% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Udemy - Top Coding & Tech Courses $9.99</h4>
+                            <p class="text-xs text-gray-400">Learn Web Dev, Cybersecurity, AI & Python.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 8. Namecheap -->
+                <div onclick="triggerOfferModal('Namecheap Domain Offer', '98% Off .COM Domains & Hosting', 'NEWCOM98', 'https://namecheap.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/namecheap.com" onerror="this.src='https://via.placeholder.com/50?text=Namecheap'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Namecheap">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">98% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Namecheap - .COM Domain for $0.99 Only</h4>
+                            <p class="text-xs text-gray-400">Includes free WHOIS Privacy protection forever.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 9. Hostinger -->
+                <div onclick="triggerOfferModal('Hostinger Web Hosting', '75% Off Web Hosting + Free Domain', 'HOST75', 'https://hostinger.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/hostinger.com" onerror="this.src='https://via.placeholder.com/50?text=Hostinger'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Hostinger">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">75% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Hostinger - Premium Web Hosting Plan Discount</h4>
+                            <p class="text-xs text-gray-400">Free SSL, Domain & 24/7 technical support.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 10. Canva -->
+                <div onclick="triggerOfferModal('Canva Pro Free Trial', '30 Days Canva Pro Subscription Free', '', 'https://canva.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/canva.com" onerror="this.src='https://via.placeholder.com/50?text=Canva'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Canva">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">100% FREE</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Canva - 30-Day Canva Pro Free Trial Pass</h4>
+                            <p class="text-xs text-gray-400">Access millions of premium templates & AI features.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 11. Shein -->
+                <div onclick="triggerOfferModal('Shein Fashion Code', '15% Off Any Fashion Order', 'SHEIN15', 'https://shein.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/shein.com" onerror="this.src='https://via.placeholder.com/50?text=Shein'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Shein">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Shein - 15% Off Women & Men Fashion</h4>
+                            <p class="text-xs text-gray-400">Valid site-wide with minimum $29 spend.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 12. Zara -->
+                <div onclick="triggerOfferModal('Zara Seasonal Sale', 'Up to 60% Off Seasonal Clothing', '', 'https://zara.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/zara.com" onerror="this.src='https://via.placeholder.com/50?text=Zara'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Zara">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">60% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Zara - Up to 60% Off Jackets, Tops & Shoes</h4>
+                            <p class="text-xs text-gray-400">End of season designer collection offer.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 13. H&M -->
+                <div onclick="triggerOfferModal('HM Member Discount', '20% Off Your First App Order', 'HM20', 'https://hm.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/hm.com" onerror="this.src='https://via.placeholder.com/50?text=HM'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="H&M">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">H&M - 20% Off Everything For New Members</h4>
+                            <p class="text-xs text-gray-400">Join loyalty club and save on streetwear.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 14. Booking.com -->
+                <div onclick="triggerOfferModal('Booking Hotel Deal', '15% Off Getaway Hotel Stays', '', 'https://booking.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/booking.com" onerror="this.src='https://via.placeholder.com/50?text=Booking'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Booking.com">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Booking.com - Save 15% On Worldwide Hotels</h4>
+                            <p class="text-xs text-gray-400">Worldwide resort & hotel discounts.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 15. Airbnb -->
+                <div onclick="triggerOfferModal('Airbnb First Booking', '$40 Off Your First Stay Reservation', 'AIRBNB40', 'https://airbnb.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/airbnb.com" onerror="this.src='https://via.placeholder.com/50?text=Airbnb'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Airbnb">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$40 OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Airbnb - $40 Discount Coupon For First Vacation</h4>
+                            <p class="text-xs text-gray-400">Save on villas, apartments & luxury rooms.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 16. Uber Eats -->
+                <div onclick="triggerOfferModal('Uber Eats Promo', '$15 Off Your First 2 Food Orders', 'EATS15US', 'https://ubereats.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/ubereats.com" onerror="this.src='https://via.placeholder.com/50?text=UberEats'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Uber Eats">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$15 OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Uber Eats - $15 Off Food Delivery Discount</h4>
+                            <p class="text-xs text-gray-400">Valid for new food delivery customers.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 17. Foodpanda -->
+                <div onclick="triggerOfferModal('Foodpanda Voucher', '50% Off First Food Delivery', 'PANDA50', 'https://foodpanda.pk', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/foodpanda.com" onerror="this.src='https://via.placeholder.com/50?text=Foodpanda'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Foodpanda">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">50% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Foodpanda - Flat 50% Off Restaurant Deals</h4>
+                            <p class="text-xs text-gray-400">Maximum discount up to PKR 500.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 18. Daraz -->
+                <div onclick="triggerOfferModal('Daraz Grand Sale', 'Rs. 1000 Off Mega Electronics Voucher', 'DARAZ1000', 'https://daraz.pk', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/daraz.pk" onerror="this.src='https://via.placeholder.com/50?text=Daraz'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Daraz">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">RS. 1000 OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Daraz PK - Flat Rs. 1000 Discount Voucher</h4>
+                            <p class="text-xs text-gray-400">Valid on mobile phones & home appliances.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 19. Samsung -->
+                <div onclick="triggerOfferModal('Samsung Student Deal', '15% Off Galaxy Phones & Tablets', 'SAMSUNG15', 'https://samsung.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/samsung.com" onerror="this.src='https://via.placeholder.com/50?text=Samsung'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Samsung">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Samsung - 15% Off Galaxy Smartphones & Watches</h4>
+                            <p class="text-xs text-gray-400">Educational and student verification discount.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 20. Apple -->
+                <div onclick="triggerOfferModal('Apple Education Savings', 'Free AirPods with iPad or MacBook', '', 'https://apple.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/apple.com" onerror="this.src='https://via.placeholder.com/50?text=Apple'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Apple">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">FREE GIFT</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Apple - Free AirPods with Mac & iPad Bundle</h4>
+                            <p class="text-xs text-gray-400">Student & teacher discount promo link.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 21. Dell -->
+                <div onclick="triggerOfferModal('Dell Laptop Sale', '10% Extra Off XPS & Inspiron Laptops', 'DELL10', 'https://dell.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/dell.com" onerror="this.src='https://via.placeholder.com/50?text=Dell'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Dell">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">10% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Dell - 10% Extra Off Business Laptops & Gaming</h4>
+                            <p class="text-xs text-gray-400">Valid on Inspiron, Latitude & Alienware.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 22. Lenovo -->
+                <div onclick="triggerOfferModal('Lenovo ThinkPad Offer', 'Up to 45% Off ThinkPad Series', 'THINK45', 'https://lenovo.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/lenovo.com" onerror="this.src='https://via.placeholder.com/50?text=Lenovo'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Lenovo">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">45% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Lenovo - Save 45% On ThinkPad Laptops</h4>
+                            <p class="text-xs text-gray-400">High performance laptops for developers & pros.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 23. HP -->
+                <div onclick="triggerOfferModal('HP Store Discount', '$150 Off Laptops & Printers', 'HP150', 'https://hp.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/hp.com" onerror="this.src='https://via.placeholder.com/50?text=HP'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="HP">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$150 OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">HP - $150 Off Orders Over $799</h4>
+                            <p class="text-xs text-gray-400">Save on Envy, Spectre & OMEN gaming PCs.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 24. Coursera -->
+                <div onclick="triggerOfferModal('Coursera Plus Promo', '50% Off Annual Subscription', 'COURSERA50', 'https://coursera.org', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/coursera.org" onerror="this.src='https://via.placeholder.com/50?text=Coursera'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Coursera">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">50% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Coursera - 50% Off Coursera Plus Annual Plan</h4>
+                            <p class="text-xs text-gray-400">Unlimited certifications from Google & IBM.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 25. NordVPN -->
+                <div onclick="triggerOfferModal('NordVPN Deal', '72% Off 2-Year Plan + 3 Months Free', '', 'https://nordvpn.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/nordvpn.com" onerror="this.src='https://via.placeholder.com/50?text=NordVPN'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="NordVPN">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">72% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">NordVPN - 72% Discount + Extra 3 Months Free</h4>
+                            <p class="text-xs text-gray-400">Best privacy & cybersecurity suite VPN.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 26. ExpressVPN -->
+                <div onclick="triggerOfferModal('ExpressVPN Discount', '49% Off 15-Month Security Plan', 'EXPRESS15', 'https://expressvpn.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/expressvpn.com" onerror="this.src='https://via.placeholder.com/50?text=ExpressVPN'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="ExpressVPN">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">49% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">ExpressVPN - 49% Off Annual Protection Plan</h4>
+                            <p class="text-xs text-gray-400">Includes 3 extra months free extension.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 27. Envato Elements -->
+                <div onclick="triggerOfferModal('Envato Promo', '50% Off First Month Unlimited Downloads', '', 'https://elements.envato.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/envato.com" onerror="this.src='https://via.placeholder.com/50?text=Envato'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Envato">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">50% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Envato Elements - 50% Off Creative Subscription</h4>
+                            <p class="text-xs text-gray-400">Unlimited Web Templates, Video Assets & Scripts.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 28. GitHub Store -->
+                <div onclick="triggerOfferModal('GitHub Swag Deal', '20% Off Official Octocat Swag', 'OCTO20', 'https://github.myshopify.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/github.com" onerror="this.src='https://via.placeholder.com/50?text=GitHub'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="GitHub">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">GitHub Shop - 20% Off Developer T-Shirts & Gear</h4>
+                            <p class="text-xs text-gray-400">Official merch, stickers & developer hoodies.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 29. DigitalOcean -->
+                <div onclick="triggerOfferModal('DigitalOcean Credit', '$200 Free Cloud Server Credit', '', 'https://digitalocean.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/digitalocean.com" onerror="this.src='https://via.placeholder.com/50?text=DigitalOcean'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="DigitalOcean">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$200 FREE</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">DigitalOcean - $200 Free Cloud Hosting Credits</h4>
+                            <p class="text-xs text-gray-400">Valid for 60 days on VPS Droplets & Kubernetes.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 30. Vercel Pro -->
+                <div onclick="triggerOfferModal('Vercel Pro Credit', '1 Month Free Trial of Pro Team Plan', 'VERCELPRO', 'https://vercel.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/vercel.com" onerror="this.src='https://via.placeholder.com/50?text=Vercel'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Vercel">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">FREE PRO</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Vercel - 1 Month Free Pro Plan Hosting</h4>
+                            <p class="text-xs text-gray-400">Deploy Next.js & web tools with higher bandwidth.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 31. Shein Electronics -->
+                <div onclick="triggerOfferModal('Shein Gadgets Deal', 'Extra 20% Off Smart Gadgets', 'GADGET20', 'https://shein.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/shein.com" onerror="this.src='https://via.placeholder.com/50?text=Shein'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Shein">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Shein - 20% Off Mobile Accessories & Watch Straps</h4>
+                            <p class="text-xs text-gray-400">Applicable on trendy electronic items.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 32. ASOS -->
+                <div onclick="triggerOfferModal('ASOS Promo', '25% Off Everything for New App Users', 'ASOS25', 'https://asos.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/asos.com" onerror="this.src='https://via.placeholder.com/50?text=ASOS'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="ASOS">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">25% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">ASOS - 25% Off First Mobile App Purchase</h4>
+                            <p class="text-xs text-gray-400">Valid on 850+ top global fashion brands.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 33. Boohoo -->
+                <div onclick="triggerOfferModal('Boohoo Streetwear', '50% Off Men & Women Apparel', 'BOOHOO50', 'https://boohoo.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/boohoo.com" onerror="this.src='https://via.placeholder.com/50?text=Boohoo'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Boohoo">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">50% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Boohoo - Flat 50% Off Streetwear Collection</h4>
+                            <p class="text-xs text-gray-400">Save on oversized tees, denim & cargo pants.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 34. Domino's Pizza -->
+                <div onclick="triggerOfferModal('Dominos Pizza Code', 'Buy 1 Get 1 Free Large Pizza', 'BOGOPIZZA', 'https://dominos.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/dominos.com" onerror="this.src='https://via.placeholder.com/50?text=Dominos'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Domino's">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">BUY 1 GET 1</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Domino's Pizza - Buy 1 Get 1 Free Offer</h4>
+                            <p class="text-xs text-gray-400">Valid on online orders & takeaway delivery.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 35. KFC -->
+                <div onclick="triggerOfferModal('KFC Bucket Deal', '30% Off Family Feast Bucket', 'KFC30', 'https://kfc.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/kfc.com" onerror="this.src='https://via.placeholder.com/50?text=KFC'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="KFC">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">30% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">KFC - 30% Off Crispy Chicken Bucket Deals</h4>
+                            <p class="text-xs text-gray-400">Exclusive online app ordering voucher.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 36. McDonald's -->
+                <div onclick="triggerOfferModal('McDelivery Coupon', 'Free Extra Meal On $20 Order', 'MCD20', 'https://mcdonalds.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/mcdonalds.com" onerror="this.src='https://via.placeholder.com/50?text=McD'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="McDonalds">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">FREE MEAL</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">McDonald's - Free Burger Meal On Mobile App</h4>
+                            <p class="text-xs text-gray-400">Valid on McDelivery app orders.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 37. Grammarly -->
+                <div onclick="triggerOfferModal('Grammarly Premium Discount', '20% Off Grammarly Premium Plan', 'GRAMMAR20', 'https://grammarly.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/grammarly.com" onerror="this.src='https://via.placeholder.com/50?text=Grammarly'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Grammarly">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Grammarly - 20% Off Annual Premium Account</h4>
+                            <p class="text-xs text-gray-400">AI grammar checker & plagiarism tool discount.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 38. Adobe Creative Cloud -->
+                <div onclick="triggerOfferModal('Adobe Student Plan', '40% Off Adobe Creative Cloud Suite', '', 'https://adobe.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/adobe.com" onerror="this.src='https://via.placeholder.com/50?text=Adobe'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Adobe">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">40% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Adobe - 40% Discount On Photoshop & Premiere Pro</h4>
+                            <p class="text-xs text-gray-400">Student & teacher promotional offer.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 39. Steam -->
+                <div onclick="triggerOfferModal('Steam Summer Sale', 'Up to 80% Off PC Games Catalog', '', 'https://store.steampowered.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/steampowered.com" onerror="this.src='https://via.placeholder.com/50?text=Steam'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Steam">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">80% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Steam - Save Up to 80% On Top AAA Games</h4>
+                            <p class="text-xs text-gray-400">Huge savings on PC action & RPG titles.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 40. PlayStation Store -->
+                <div onclick="triggerOfferModal('PS Plus Sale', '25% Off PlayStation Plus Membership', 'PSPLUS25', 'https://playstation.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/playstation.com" onerror="this.src='https://via.placeholder.com/50?text=PSN'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="PlayStation">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">25% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">PlayStation - 25% Off PS Plus Essential / Extra</h4>
+                            <p class="text-xs text-gray-400">Valid on 12-month membership renewals.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 41. Xbox Game Pass -->
+                <div onclick="triggerOfferModal('Xbox Pass Trial', 'Get 1st Month Xbox Ultimate Pass for $1', '', 'https://xbox.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/xbox.com" onerror="this.src='https://via.placeholder.com/50?text=Xbox'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Xbox">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">$1 PASS</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Xbox - 1 Month Game Pass Ultimate For Just $1</h4>
+                            <p class="text-xs text-gray-400">Access hundreds of PC & Console games.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 42. Shein Beauty -->
+                <div onclick="triggerOfferModal('Shein Cosmetics', '30% Off Beauty & Makeup Kits', 'BEAUTY30', 'https://shein.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/shein.com" onerror="this.src='https://via.placeholder.com/50?text=Shein'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Shein">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">30% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Shein - 30% Off Makeup Brushes & Skincare</h4>
+                            <p class="text-xs text-gray-400">Exclusive discount on SHEGLAM products.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 43. Sephora -->
+                <div onclick="triggerOfferModal('Sephora Beauty Code', '15% Off Your Entire Order', 'BEAUTY15', 'https://sephora.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/sephora.com" onerror="this.src='https://via.placeholder.com/50?text=Sephora'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Sephora">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Sephora - 15% Off Fragrances & Beauty Essentials</h4>
+                            <p class="text-xs text-gray-400">Valid on luxury perfume brands.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 44. Ray-Ban -->
+                <div onclick="triggerOfferModal('Ray-Ban Offer', '20% Off Classic Aviator & Wayfarer', 'RAYBAN20', 'https://ray-ban.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/ray-ban.com" onerror="this.src='https://via.placeholder.com/50?text=RayBan'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Ray-Ban">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">20% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Ray-Ban - 20% Off Iconic Sunglasses</h4>
+                            <p class="text-xs text-gray-400">Free custom engraving & shipping included.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 45. Nike Jordan -->
+                <div onclick="triggerOfferModal('Air Jordan Release', '25% Off Select Air Jordan Retros', 'JORDAN25', 'https://nike.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/nike.com" onerror="this.src='https://via.placeholder.com/50?text=Jordan'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Nike Jordan">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">25% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Nike Jordan - 25% Discount On Sneakers</h4>
+                            <p class="text-xs text-gray-400">Exclusive member-only sneaker voucher.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 46. Under Armour -->
+                <div onclick="triggerOfferModal('Under Armour Code', '30% Off Gym & Fitness Wear', 'UA30', 'https://underarmour.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/underarmour.com" onerror="this.src='https://via.placeholder.com/50?text=UA'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Under Armour">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">30% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Under Armour - 30% Off Workout Shirts & Shoes</h4>
+                            <p class="text-xs text-gray-400">Save on moisture-wicking athletic gear.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 47. New Balance -->
+                <div onclick="triggerOfferModal('New Balance Promo', '15% Off 574 & 990 Sneaker Series', 'NB15', 'https://newbalance.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/newbalance.com" onerror="this.src='https://via.placeholder.com/50?text=NB'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="New Balance">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">New Balance - 15% Off Running Shoes</h4>
+                            <p class="text-xs text-gray-400">Applicable on lifestyle and running models.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 48. Shutterstock -->
+                <div onclick="triggerOfferModal('Shutterstock Discount', '15% Off Stock Images & Vectors', 'SS15', 'https://shutterstock.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/shutterstock.com" onerror="this.src='https://via.placeholder.com/50?text=Shutterstock'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Shutterstock">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">15% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Shutterstock - 15% Off Stock Image Packages</h4>
+                            <p class="text-xs text-gray-400">Save on high resolution vectors & HD footage.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 49. GoDaddy -->
+                <div onclick="triggerOfferModal('GoDaddy Domain Offer', '$0.99 .COM Domain Registration', 'GODADDY99', 'https://godaddy.com', true)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/godaddy.com" onerror="this.src='https://via.placeholder.com/50?text=GoDaddy'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="GoDaddy">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-700">COUPON</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">88% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">GoDaddy - $0.99 .COM Domain Code</h4>
+                            <p class="text-xs text-gray-400">Valid for 1st year domain registration.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#1d3266] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00c98b] transition">Get Code</button>
+                </div>
+
+                <!-- 50. Bluehost -->
+                <div onclick="triggerOfferModal('Bluehost Hosting Sale', '70% Off WordPress Web Hosting', '', 'https://bluehost.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/bluehost.com" onerror="this.src='https://via.placeholder.com/50?text=Bluehost'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="Bluehost">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">70% OFF</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">Bluehost - 70% Off WordPress Hosting + Free Domain</h4>
+                            <p class="text-xs text-gray-400">Official WordPress recommended web hosting provider.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+                <!-- 51. ChatGPT Plus / OpenAI -->
+                <div onclick="triggerOfferModal('ChatGPT Plus Perk', 'Access GPT-4o & Canvas Tools', '', 'https://chatgpt.com', false)" class="bg-white border rounded-xl p-4 flex items-center justify-between shadow-sm hover:border-[#00c98b] cursor-pointer transition">
+                    <div class="flex items-center gap-4">
+                        <img src="https://logo.clearbit.com/openai.com" onerror="this.src='https://via.placeholder.com/50?text=OpenAI'" class="w-12 h-12 object-contain rounded-lg border p-1" alt="OpenAI">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-700">DEAL</span>
+                                <span class="text-xs font-extrabold text-[#00c98b]">FEATURED</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 text-sm mt-1">OpenAI - Explore ChatGPT Plus AI Features</h4>
+                            <p class="text-xs text-gray-400">Fastest AI coding, analysis & image generation tools.</p>
+                        </div>
+                    </div>
+                    <button class="bg-[#00c98b] text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#00b07a] transition">Get Deal</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0b1329] text-gray-400 py-10 mt-12 text-sm border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 space-y-6">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+                <span class="font-bold text-white text-lg">FREE COUPON PLATFORM</span>
+                <span class="text-xs">PAKISTAN</span>
+            </div>
+            <p class="text-xs text-gray-600">Copyright &copy; 2026 FREE COUPON. Built by Nawab ZADA.</p>
+        </div>
+    </footer>
+
+    <!-- Universal Coupon Modal -->
+    <div id="couponModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl text-center">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 text-xl"><i class="fa-solid fa-xmark"></i></button>
+
+            <h3 id="modalTitle" class="text-xl font-bold text-gray-800 mb-2">Offer Title</h3>
+            <p id="modalDesc" class="text-xs text-gray-500 mb-6">Tap code to copy</p>
+
+            <div id="modalCodeBox" class="border-2 border-dashed border-[#3258b3] rounded-xl p-3 flex items-center justify-between mb-4 bg-blue-50/50">
+                <span id="modalCode" class="font-mono font-bold text-xl text-[#3258b3]">XXXXXX</span>
+                <button id="copyBtn" class="bg-[#3258b3] text-white text-xs font-bold px-5 py-2.5 rounded-lg">COPY</button>
+            </div>
+
+            <a href="#" id="storeRedirectLink" target="_blank" class="block bg-[#00c98b] text-white font-bold py-2.5 rounded-lg text-sm hover:bg-[#00b07a] transition">
+                Open Store Deal <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Auth System Modal (Sign In & Register) -->
+    <div id="authModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative shadow-2xl">
+            <button onclick="toggleAuthModal(false)" class="absolute top-4 right-4 text-gray-400"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="flex border-b mb-4">
+                <button id="tabLogin" onclick="switchAuthTab('login')" class="w-1/2 py-2 text-center font-bold border-b-2 border-[#00c98b] text-[#1d3266]">Sign In</button>
+                <button id="tabRegister" onclick="switchAuthTab('register')" class="w-1/2 py-2 text-center font-bold text-gray-400">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="event.preventDefault(); loginUser(this.email.value, this.password.value);" class="space-y-3">
+                <input type="email" name="email" placeholder="Email" class="w-full border p-2.5 rounded-lg text-sm outline-none focus:border-[#00c98b]" required>
+                <input type="password" name="password" placeholder="Password" class="w-full border p-2.5 rounded-lg text-sm outline-none focus:border-[#00c98b]" required>
+                <button type="submit" class="w-full bg-[#00c98b] text-white font-bold py-2.5 rounded-lg text-sm hover:bg-[#00b07a] transition">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" onsubmit="event.preventDefault(); registerUser(this.email.value, this.password.value, this.displayName.value);" class="space-y-3 hidden">
+                <input type="text" name="displayName" placeholder="Full Name" class="w-full border p-2.5 rounded-lg text-sm outline-none focus:border-[#00c98b]" required>
+                <input type="email" name="email" placeholder="Email" class="w-full border p-2.5 rounded-lg text-sm outline-none focus:border-[#00c98b]" required>
+                <input type="password" name="password" placeholder="Password" class="w-full border p-2.5 rounded-lg text-sm outline-none focus:border-[#00c98b]" required>
+                <button type="submit" class="w-full bg-[#1d3266] text-white font-bold py-2.5 rounded-lg text-sm hover:bg-black transition">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('drawer').classList.remove('hidden'));
+        document.getElementById('closeDrawer').addEventListener('click', () => document.getElementById('drawer').classList.add('hidden'));
+        document.getElementById('closeModal').addEventListener('click', () => document.getElementById('couponModal').classList.add('hidden'));
+
+        function toggleAuthModal(show) {
+            document.getElementById('authModal').classList.toggle('hidden', !show);
+        }
+
+        function switchAuthTab(type) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+
+            if (type === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.className = 'w-1/2 py-2 text-center font-bold border-b-2 border-[#00c98b] text-[#1d3266]';
+                tabRegister.className = 'w-1/2 py-2 text-center font-bold text-gray-400';
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabRegister.className = 'w-1/2 py-2 text-center font-bold border-b-2 border-[#00c98b] text-[#1d3266]';
+                tabLogin.className = 'w-1/2 py-2 text-center font-bold text-gray-400';
+            }
+        }
+    </script>
+</body>
+</html>
